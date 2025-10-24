@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- tailwind.ink -->
+     
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.tailwindcss.com">
+</head>
+<body>
+    <!-- create a table use tailwind the table headings are user id,id,unknown ,unknown ,create tbody without content i want to add dynamically -->
+    <div class="container mx-auto p-4">
+        <table class="min-w-full bg-white border border-gray-300">
+            <thead>
+                <tr>
+                    <th class="py-2 px-4 border-b">User ID</th>
+                    <th class="py-2 px-4 border-b">ID</th>
+                    <th class="py-2 px-4 border-b">Title</th>
+                    <th class="py-2 px-4 border-b">Completed</th>
+                </tr>
+            </thead>
+            <tbody id="apiData">
+                 
+                         
+            </tbody>
+        </table>
+    </div>    
+        <script>
+
+            let myobj= new XMLHttpRequest();
+            myobj.open("GET","https://jsonplaceholder.typicode.com/todos");
+            myobj.send();
+            console.log(myobj)
+
+            myobj.onreadystatechange=()=>{
+                if(myobj.readyState==4 && myobj.status==200){
+                    // console.log(myobj.responseText);
+                    let data=JSON.parse(myobj.responseText);
+                    console.log(data);
+                    let tbody=document.getElementById("apiData");
+                    
+                    data.map((item)=>{
+                    let tr = document.createElement("tr");  
+                        
+                   tr.innerHTML=`
+                        <td class="py-2 px-4 border-b">${item.userId}</td>
+                        <td class="py-2 px-4 border-b">${item.id}</td>
+                        <td class="py-2 px-4 border-b">${item.title}</td>
+                        <td class="py-2 px-4 border-b">${item.completed ? 'Yes' : 'No'}</td>`
+
+                        tbody.appendChild(tr);
+
+
+                    })
+                }
+            }
+        </script>
+              
+ 
+</body>
+</html>
